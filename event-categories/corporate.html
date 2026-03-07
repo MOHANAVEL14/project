@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Corporate Events - HappeningSalem</title>
+    <title>Corporate Events - Eventz Hub</title>
     <link rel="stylesheet" href="../dashboard/style.css" />
   </head>
   <body>
@@ -12,10 +12,10 @@
       <div class="container">
         <div class="nav-brand">
           <span class="logo-icon">🏢</span>
-          <span class="logo-text">HappeningSalem</span>
+          <span class="logo-text">Eventz Hub</span>
         </div>
         <ul class="nav-menu">
-          <li><a href="index.html#home">Home</a></li>
+          <li><a href="../dashboard/index.html">Home</a></li>
           <li><a href="index.html#events">Explore</a></li>
           <li><a href="index.html#organizer">Post Event</a></li>
           <li><a href="index.html#contact">Contact</a></li>
@@ -55,51 +55,8 @@
           </div>
         </div>
 
-        <div class="events-grid">
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);"
-            >
-              <span class="event-badge">Exclusive</span>
-            </div>
-            <div class="event-content">
-              <h3>💼 Salem Business Summit 2025</h3>
-              <p class="event-date">📅 8 November 2025</p>
-              <p class="event-location">📍 Salem Trade Center, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"
-            >
-              <span class="event-badge trending">Trending</span>
-            </div>
-            <div class="event-content">
-              <h3>👔 Leadership & Innovation Conference 2025</h3>
-              <p class="event-date">📅 November 20, 2025</p>
-              <p class="event-location">📍 Hotel Radisson, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);"
-            >
-              <span class="event-badge">Free Entry</span>
-            </div>
-            <div class="event-content">
-              <h3>🚀 Startup Connect 2025</h3>
-              <p class="event-date">📅 December 5, 2025</p>
-              <p class="event-location">📍 Knowledge Institute of Technology, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
+        <div class="events-grid" id="categoryEventsGrid">
+          <!-- Dynamically populated by category-loader.js -->
         </div>
       </div>
     </section>
@@ -141,11 +98,15 @@
     <footer class="footer">
       <div class="container">
         <div class="footer-bottom">
-          <p>Copyright © 2025 Eventz Hub. All rights reserved.</p>
+          <p>Copyright © 2026 Eventz Hub. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
+    <script>
+      window.PAGE_CATEGORY = 'corporate';
+    </script>
+    <script type="module" src="category-loader.js"></script>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

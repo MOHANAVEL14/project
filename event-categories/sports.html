@@ -34,7 +34,7 @@
     >
       <div class="container">
         <div class="hero-content">
-          <h1 class="hero-title">🏆 Sports Events HappeningSalem</h1>
+          <h1 class="hero-title">🏆 Sports Events Eventz Hub</h1>
           <p class="hero-subtitle">
             Explore the most popular sports events happening in
             Salem!
@@ -56,51 +56,8 @@
           </div>
         </div>
 
-        <div class="events-grid">
-          <div class="event-card">
-            <div class="event-image" style="
-            background-image: url('../images/sportse1.jpg'); 
-            background-size: cover; 
-            background-position: center;">
-              <span class="event-badge">Exclusive</span>
-            </div>
-            <div class="event-content">
-              <h3>Kauvery Marathon Salem 2025 (5th Edition)</h3>
-              <p class="event-date">📅 April 10, 2025</p>
-              <p class="event-location">📍 Mahatma Gandhi Stadium, Salem</p>
-              <a href="../details/kavery.html"><button class="btn btn-small btn-primary">View Details</button></a>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div class="event-image" style="
-            background-image: url('../images/sportse2.jpg'); 
-            background-size: cover; 
-            background-position: center;">
-              <span class="event-badge trending">Trending</span>
-            </div>
-            <div class="event-content">
-              <h3>Anna Marathon Run</h3>
-              <p class="event-date">📅 October 18, 2025</p>
-              <p class="event-location">📍 Mahatma Gandhi Stadium, Salem</p>
-              <a href="../details/anna.html"><button class="btn btn-small btn-primary">View Details</button></a>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div class="event-image" style="
-            background-image: url('../images/sportse3.jpg'); 
-            background-size: cover; 
-            background-position: center;">
-              <span class="event-badge">Free Entry</span>
-            </div>
-            <div class="event-content">
-              <h3>District Level Chief Minister's Trophy Games 2025-2026</h3>
-              <p class="event-date">📅 April 25, 2025</p>
-              <p class="event-location">📍 Mahatma Gandhi Stadium, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
+        <div class="events-grid" id="categoryEventsGrid">
+          <!-- Dynamically populated by category-loader.js -->
         </div>
       </div>
     </section>
@@ -142,11 +99,15 @@
     <footer class="footer">
       <div class="container">
         <div class="footer-bottom">
-          <p>Copyright © 2025 Eventz Hub. All rights reserved.</p>
+          <p>Copyright © 2026 Eventz Hub. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
+    <script>
+      window.PAGE_CATEGORY = 'sports';
+    </script>
+    <script type="module" src="category-loader.js"></script>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile - Eventz Hub</title>
+  <link rel="icon" type="image/png" href="../images/icon.png">
+  <link rel="stylesheet" href="../dashboard/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  
+  <!-- Navigation bar (Reused from Dashboard) -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <span class="logo-icon">🎉</span>
+        <span class="logo-text">Eventz Hub</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="../dashboard/index.html">Home</a></li>
+        <li><a href="../dashboard/index.html#events">Explore</a></li>
+        <li><a href="../dashboard/index.html#organizer">Post Event</a></li>
+      </ul>
+      <div class="nav-action-wrapper">
+         <button class="profile-menu-btn" id="menuBtn">
+            <span class="profile-icon">👤</span>
+            <span class="menu-icon" style="display: none;">☰</span>
+         </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Side Menu Overlay -->
+  <div id="sideMenu" class="sidemenu">
+    <div class="menu-header">
+      <h3>Menu</h3>
+      <button class="close-btn" id="closeBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="menu-content">
+      <a href="../dashboard/index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="../dashboard/index.html#events"><i class="fas fa-compass"></i> Explore</a>
+      <a href="../addevent/index.html"><i class="fas fa-plus-circle"></i> Post Event</a>
+      <a href="index.html" class="active"><i class="fas fa-user"></i> Profile</a>
+      <hr>
+      <a href="#" id="logoutBtn" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+  <div id="menuOverlay" class="overlay"></div>
+
+  <!-- Profile Banner & Header -->
+  <section class="profile-hero">
+    <div class="profile-banner"></div>
+    <div class="container profile-header-content">
+      <div class="profile-avatar">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <div class="profile-info">
+        <h1 id="userNameDisplay">Loading Name...</h1>
+        <p id="userEmailDisplay" class="profile-email">Loading Email...</p>
+        <span class="badge user-badge">Member</span>
+      </div>
+      <div class="profile-actions">
+        <button class="btn btn-primary" id="editProfileBtn"><i class="fas fa-edit"></i> Edit Profile</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Main Content -->
+  <section class="section profile-content">
+    <div class="container">
+      
+      <div class="profile-grid">
+        <!-- Sidebar stats/details -->
+        <aside class="profile-sidebar">
+          <div class="profile-card">
+            <h3>About Me</h3>
+            <p id="userBioDisplay" class="text-muted">No bio added yet.</p>
+            
+            <hr class="divider">
+            
+            <ul class="profile-details-list">
+              <li><i class="fas fa-map-marker-alt"></i> <span id="userLocationDisplay">Salem, TN</span></li>
+              <li><i class="fas fa-phone"></i> <span id="userPhoneDisplay">Not provided</span></li>
+              <li><i class="fas fa-calendar-alt"></i> Joined <span id="userJoinedDisplay">Recent</span></li>
+            </ul>
+          </div>
+          
+          <div class="profile-card stats-card">
+            <div class="stat-box">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Events Posted</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">0</div>
+              <div class="stat-label">Favorites</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Dashboard Tabs -->
+        <main class="profile-main">
+          
+          <div class="profile-tabs">
+            <button class="tab-btn active" data-tab="my-events">My Events</button>
+            <button class="tab-btn" data-tab="saved-events">Saved Events</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+          </div>
+
+          <!-- Tab Content: My Events -->
+          <div class="tab-content active" id="tab-my-events">
+            <div class="empty-state">
+               <div class="empty-state-icon">🎟️</div>
+               <h3>No Events Posted Yet</h3>
+               <p>You haven't posted any events to Eventz Hub yet. Start sharing with the community!</p>
+               <a href="../addevent/index.html" class="btn btn-primary mt-4">Post an Event</a>
+            </div>
+          </div>
+
+          <!-- Tab Content: Saved Events -->
+          <div class="tab-content" id="tab-saved-events">
+            <div class="empty-state">
+              <div class="empty-state-icon">❤️</div>
+              <h3>No Saved Events</h3>
+              <p>Explore events happening in Salem and save them here.</p>
+              <a href="../dashboard/index.html#events" class="btn btn-secondary mt-4">Explore Events</a>
+            </div>
+          </div>
+
+          <!-- Tab Content: Settings -->
+          <div class="tab-content" id="tab-settings">
+            <div class="profile-card">
+              <h3>Account Settings</h3>
+              <form id="profileSettingsForm" class="settings-form mt-4">
+                <div class="form-group">
+                  <label for="displayNameInput">Full Name</label>
+                  <input type="text" id="displayNameInput" class="form-control" placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                  <label for="bioInput">Bio</label>
+                  <textarea id="bioInput" class="form-control" rows="3" placeholder="Tell us about yourself"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="phoneInput">Phone Number</label>
+                  <input type="tel" id="phoneInput" class="form-control" placeholder="+91">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </form>
+            </div>
+          </div>
+
+        </main>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="text-align: center;">
+        <p>Copyright © 2026 Eventz Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js" type="module"></script>
+</body>
+</html>

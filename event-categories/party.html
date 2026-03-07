@@ -34,7 +34,7 @@
     >
       <div class="container">
         <div class="hero-content">
-          <h1 class="hero-title">🏆 Party Events HappeningSalem</h1>
+          <h1 class="hero-title">🏆 Party Events Eventz Hub</h1>
           <p class="hero-subtitle">
             Explore the wonderful party events happening in
             Salem!
@@ -56,51 +56,8 @@
           </div>
         </div>
 
-        <div class="events-grid">
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"
-            >
-              <span class="event-badge">Exclusive</span>
-            </div>
-            <div class="event-content">
-              <h3>Grand Ballroom at Radisson Salem</h3>
-             
-              <p class="event-location">📍 Ariyanur, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);"
-            >
-              <span class="event-badge trending">Trending</span>
-            </div>
-            <div class="event-content">
-              <h3>NK Party Hall</h3>
-            
-              <p class="event-location">📍 Mamangam, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
-
-          <div class="event-card">
-            <div
-              class="event-image"
-              style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);"
-            >
-              <span class="event-badge">Free Entry</span>
-            </div>
-            <div class="event-content">
-              <h3>Fun Retreat</h3>
-              
-              <p class="event-location">📍 Kottagoundampatti, Salem</p>
-              <button class="btn btn-small btn-primary">View Details</button>
-            </div>
-          </div>
+        <div class="events-grid" id="categoryEventsGrid">
+          <!-- Dynamically populated by category-loader.js -->
         </div>
       </div>
     </section>
@@ -142,11 +99,15 @@
     <footer class="footer">
       <div class="container">
         <div class="footer-bottom">
-          <p>Copyright © 2025 Eventz Hub. All rights reserved.</p>
+          <p>Copyright © 2026 Eventz Hub. All rights reserved.</p>
         </div>
       </div>
     </footer>
 
+    <script>
+      window.PAGE_CATEGORY = 'party';
+    </script>
+    <script type="module" src="category-loader.js"></script>
     <script type="module" src="/main.js"></script>
   </body>
 </html>

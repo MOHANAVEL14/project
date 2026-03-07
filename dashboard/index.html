@@ -19,7 +19,7 @@
         <span class="logo-text">Eventz Hub</span>
       </div>
       <ul class="nav-menu">
-        <li><a href="#home">Home</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="#events">Explore</a></li>
         <li><a href="#organizer">Post Event</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -68,15 +68,18 @@
               <input type="date" id="searchDate" placeholder="Event Date" />
               <select id="searchCategory">
                 <option value="">Select Category</option>
-                <option value="../event-categories/sports.html">Sports Fest</option>
-                <option value="../event-categories/birthday.html">Private Party</option>
-                <option value="../event-categories/cultural.html">College & Cultural Fests</option>
-                <option value="../event-categories/concert.html">Concerts & Shows</option>
-                <option value="../event-categories/corporate.html">Corporate Events</option>
-                <option value="../event-categories/workshop.html">Workshops & Meetups</option>
+                <option value="sports">Sports</option>
+                <option value="party">Parties</option>
+                <option value="culturals">Culturals</option>
+                <option value="concert">Concerts</option>
+                <option value="corporate">Corporate</option>
+                <option value="workshop">Workshops</option>
               </select>
               <button type="submit">Search</button>
             </form>
+            <div id="dashboardSearchResults" class="events-grid" style="margin-top: 30px; display: none; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+              <!-- Search results will dynamically populate here -->
+            </div>
           </div>
         </section>
 
@@ -108,90 +111,18 @@
     <div class="container">
       <div class="section-header">
         <h2>🗓 Upcoming Events</h2>
-        <div class="sort-controls">
+        <!-- Sorting logic connects here in main.js if needed -->
+        <div class="sort-controls" style="display: none;">
           <button class="sort-btn active" data-filter="all">All</button>
           <button class="sort-btn" data-filter="week">This Week</button>
           <button class="sort-btn" data-filter="free">Free</button>
           <button class="sort-btn" data-filter="popular">Popular</button>
         </div>
       </div>
-
-      <div class="events-grid">
-        <div class="event-card" data-category="week">
-          <div class="event-image" style="
-            background-image: url('../images/musich.png'); 
-            background-size: cover; 
-            background-position: center;">
-            <span class="event-badge">This Weekend</span>
-          </div>
-          <div class="event-content">
-            <h3>Salem Music Fest 2025</h3>
-            <p class="event-date">📅 March 15, 2025</p>
-            <p class="event-location">📍 Grand Convention Hall, Salem</p>
-            <a href="../details/musicfest.html"><button class="btn btn-small btn-primary">View Details</button></a>
-          </div>
-        </div>
-
-        <div class="event-card" data-category="popular">
-          <div class="event-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-            <span class="event-badge trending">Trending</span>
-          </div>
-          <div class="event-content">
-            <h3>College Cultural Fest</h3>
-            <p class="event-date">📅 March 20, 2025</p>
-            <p class="event-location">📍 Salem Engineering College</p>
-            <button class="btn btn-small btn-primary">View Details</button>
-          </div>
-        </div>
-
-        <div class="event-card" data-category="free">
-          <div class="event-image" style="
-            background-image: url('../images/startup.jpg'); 
-            background-size: cover; 
-            background-position: center;">
-            <span class="event-badge">Free Entry</span>
-          </div>
-          <div class="event-content">
-            <h3>Startup Networking Meetup</h3>
-            <p class="event-date">📅 March 18, 2025</p>
-            <p class="event-location">📍 Innovation Hub, Salem</p>
-            <button class="btn btn-small btn-primary">View Details</button>
-          </div>
-        </div>
-
-        <div class="event-card" data-category="popular">
-          <div class="event-image" style="
-            background-image: url('../images/sportse1.jpg'); 
-            background-size: cover; 
-            background-position: center;">
-            <span class="event-badge">Popular</span>
-          </div>
-          <div class="event-content">
-            <h3>SportsFest 2025</h3>
-            <p class="event-date">📅 March 22, 2025</p>
-            <p class="event-location">📍 Salem Trade Center</p>
-            <a href="../details/sportsfest.html"><button class="btn btn-small btn-primary">View Details</button></a>
-          </div>
-        </div>
+      <div class="events-grid" id="dynamicEventsGrid">
+        <p style="text-align: center; color: var(--text-secondary);">Loading events from database...</p>
       </div>
     </div>
-  </section>
-  <section class="section upcoming-events" id="events">
-    <div class="container">
-      <div class="container">
-        <div class="section-header">
-          <h2>🗓 User Added Events</h2>
-          <div class="sort-controls">
-            <button class="sort-btn active">All</button>
-            <button class="sort-btn">This Week</button>
-            <button class="sort-btn">Free</button>
-            <button class="sort-btn">Popular</button>
-          </div>
-        </div>
-        <div class="events-grid" id="dynamicEventsGrid">
-          <p style="text-align: center; color: var(--text-secondary);">Loading events from database...</p>
-        </div>
-      </div>
   </section>
 
   <!-- Trending Events -->
@@ -275,25 +206,25 @@
   <section class="section recommendations-section">
     <div class="container">
       <h2>🧠 Recommended for You</h2>
-      <p class="section-subtitle">Because you viewed Music Fest 2025...</p>
+      <p class="section-subtitle">Because you viewed Music Fest 2026...</p>
       <div class="recommendations-grid">
         <div class="recommendation-card">
           <div class="recommendation-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
           </div>
           <h4>DJ Night @ Grand Hall</h4>
-          <p>March 25, 2025</p>
+          <p>March 25, 2026</p>
         </div>
         <div class="recommendation-card">
           <div class="recommendation-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
           </div>
           <h4>Rock Concert Live</h4>
-          <p>April 2, 2025</p>
+          <p>April 2, 2026</p>
         </div>
         <div class="recommendation-card">
           <div class="recommendation-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
           </div>
           <h4>Indie Music Night</h4>
-          <p>March 28, 2025</p>
+          <p>March 28, 2026</p>
         </div>
       </div>
     </div>
@@ -407,7 +338,7 @@
         <div class="news-card">
           <div class="news-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
           <div class="news-content">
-            <span class="news-date">March 10, 2025</span>
+            <span class="news-date">March 10, 2026</span>
             <h3>Top 10 Wedding Venues in Salem</h3>
             <p>Discover the most beautiful and affordable wedding venues in Salem for your special day.</p>
             <a href="#" class="read-more">Read More →</a>
@@ -425,7 +356,7 @@
         <div class="news-card">
           <div class="news-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
           <div class="news-content">
-            <span class="news-date">March 5, 2025</span>
+            <span class="news-date">March 5, 2026</span>
             <h3>How to Plan the Perfect Event</h3>
             <p>Expert tips and tricks for organizing successful events that your guests will love.</p>
             <a href="#" class="read-more">Read More →</a>
@@ -469,7 +400,7 @@
         <div class="footer-column">
           <h4>Quick Links</h4>
           <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="#events">Explore Events</a></li>
             <li><a href="#organizer">Post Event</a></li>
             <li><a href="#contact">Contact Us</a></li>
@@ -487,14 +418,14 @@
         <div class="footer-column">
           <h4>Contact Info</h4>
           <ul class="footer-contact">
-            <li>📧 hello@happeningsalem.com</li>
+            <li>📧 hello@eventzhub.com</li>
             <li>📞 +91 98765 43210</li>
             <li>📍 123 Main Street, Salem, TN</li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>Copyright © 2025 HappeningSalem. All rights reserved.</p>
+        <p>Copyright © 2026 Eventz Hub. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -512,25 +443,6 @@
 
   <script src="main.js" defer type="module"></script>
   <script>
-    // 🔍 Search Redirect
-    document.getElementById("eventSearchForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const location = document.getElementById("searchLocation").value.trim().toLowerCase();
-      const date = document.getElementById("searchDate").value;
-      const categoryPage = document.getElementById("searchCategory").value;
-
-      if (categoryPage) {
-        let url = categoryPage;
-        const params = new URLSearchParams();
-        if (location) params.append("location", location);
-        if (date) params.append("date", date);
-        if (location || date) url += "?" + params.toString();
-        window.location.href = url;
-      } else {
-        alert("Please select a category to search.");
-      }
-    });
-
     // 🎯 Filter Logic (All / This Week / Free / Popular)
     const sortButtons = document.querySelectorAll(".sort-btn");
     const eventCards = document.querySelectorAll(".event-card");

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Events - Eventz Hub</title>
+    <link rel="stylesheet" href="dashboard/style.css">
+    <style>
+        /* Specific overrides for the search page */
+        .search-hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 80px 0 60px;
+            color: white;
+            text-align: center;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: -40px auto 40px;
+            /* Overlap with hero */
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input,
+        .search-form select {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            flex-grow: 1;
+            font-size: 1rem;
+        }
+
+        .search-form button {
+            padding: 15px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-form button:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Reuse Navigation from Dashboard/Home -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-icon">🎉</span>
+                <span class="logo-text">Eventz Hub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-event.html" style="color: var(--primary-color);">Browse Events</a></li>
+                <li><a href="login/login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="search-hero">
+        <div class="container">
+            <h1>Discover Amazing Events</h1>
+            <p>Find what sparks your interest in Salem</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-container">
+            <form id="eventSearchForm" class="search-form">
+                <input type="text" id="searchInput" placeholder="Search event name...">
+                <input type="text" id="locationInput" placeholder="Location (e.g. Salem)">
+                <select id="categorySelect">
+                    <option value="">All Categories</option>
+                    <option value="concert">Concerts</option>
+                    <option value="workshop">Workshops</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="sports">Sports</option>
+                    <option value="party">Parties</option>
+                    <option value="culturals">Culturals</option>
+                </select>
+                <input type="date" id="dateInput" placeholder="Select Date">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <section class="section upcoming-events">
+            <div class="section-header">
+                <h2>Event Results</h2>
+                <div class="sort-controls">
+                    <span id="resultCount">Showing all events</span>
+                </div>
+            </div>
+
+            <div class="events-grid" id="eventsContainer">
+                <!-- Events will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer"
+        style="background: #333; color: white; padding: 20px; text-align: center; margin-top: 50px;">
+        <p>&copy; 2026 Eventz Hub. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="find-event.js"></script>
+</body>
+
+</html>
