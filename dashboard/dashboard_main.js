@@ -72,10 +72,10 @@ async function loadApprovedEvents() {
         // Fetch all download URLs concurrently
         const eventPromises = querySnapshot.docs.map(async (docSnap) => {
             const event = docSnap.data();
-            let imageUrl = null;
+            let imageUrl = event.imageUrl || null;
             
             // Check if a file path is saved in Firestore
-            if (event.imagePath) { 
+            if (event.imagePath && !imageUrl) { 
                 try {
                     const imageRef = ref(storage, event.imagePath);
                     imageUrl = await getDownloadURL(imageRef);
@@ -96,7 +96,7 @@ async function loadApprovedEvents() {
         });
 
         // RENDER THE HTML
-        eventsWithImages.forEach((event) => {
+        eventsWithImages.forEach((event, index) => {
             // Handle date formatting
             const date = new Date(event.eventDate + 'T00:00:00');
             const formattedDate = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -105,11 +105,13 @@ async function loadApprovedEvents() {
 
             // Set background style: image if available, otherwise gradient color
             const imageStyle = event.imageUrl 
-                ? `background-image: url('${event.imageUrl}'); background-size: cover; background-position: center;`
+                ? `background-image: url('${event.imageUrl}'); background-size: cover; background-position: center; transition: background-size 0.5s ease;`
                 : `background: ${randomGradient};`;
 
+            const staggerDelay = index * 0.1; // 100ms stagger between cards
+
             const eventCardHTML = `
-                <div class="event-card bg-white" data-id="${event.id}">
+                <div class="event-card bg-white" data-id="${event.id}" style="animation-delay: ${staggerDelay}s">
                     <div class="event-image" style="${imageStyle}">
                         <span class="event-badge">${event.eventType || 'Event'}</span> 
                     </div>

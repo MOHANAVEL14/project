@@ -7,12 +7,7 @@ import {
     setDoc,
     Timestamp
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
-import {
-    getStorage,
-    ref,
-    uploadBytes,
-    getDownloadURL
-} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-storage.js";
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
 // Firebase config
 const firebaseConfig = {
@@ -28,17 +23,35 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
+
+const supabaseUrl = 'https://oppkngrvmuhbahqkfdkv.supabase.co'; 
+const supabaseKey = 'sb_publishable_jvaBdnp1l4kiKFZ8ZItzhw_Zj-MuJKe';
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Update file input text when a file is selected
 const eventImageAdminInput = document.getElementById('eventImageAdmin');
 const eventImageAdminFileName = document.getElementById('eventImageAdminFileName');
+const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+const imagePreview = document.getElementById('imagePreview');
+
 if (eventImageAdminInput && eventImageAdminFileName) {
     eventImageAdminInput.addEventListener('change', (e) => {
         if (e.target.files.length > 0) {
-            eventImageAdminFileName.textContent = e.target.files[0].name;
+            const file = e.target.files[0];
+            eventImageAdminFileName.textContent = file.name;
+            
+            // Show Image Preview
+            if (imagePreviewContainer && imagePreview) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreviewContainer.classList.remove('hidden');
+            }
         } else {
             eventImageAdminFileName.textContent = 'Select Event Cover Image...';
+            // Hide Image Preview
+            if (imagePreviewContainer) {
+                imagePreviewContainer.classList.add('hidden');
+                imagePreview.src = '';
+            }
         }
     });
 }
@@ -86,19 +99,30 @@ if (form) {
         submitBtn.textContent = 'Uploading Image...';
 
         try {
-            // 2. Upload Image to Storage
+            // 2. Upload Image to Supabase Storage
             const uniqueFilename = `${Date.now()}_${imageFile.name}`;
-            const storageRef = ref(storage, 'event_images/' + uniqueFilename);
             
-            // Add a timeout to prevent the upload from hanging indefinitely
-            const uploadPromise = uploadBytes(storageRef, imageFile);
-            const timeoutPromise = new Promise((_, reject) => {
-                setTimeout(() => reject(new Error("Image upload timed out. Please check your network connection or try a smaller image.")), 15000);
-            });
-            await Promise.race([uploadPromise, timeoutPromise]);
-            
+            submitBtn.textContent = 'Uploading Image to Supabase...';
+
+            const { data, error: uploadError } = await supabase.storage
+                .from('event_images')
+                .upload(uniqueFilename, imageFile, {
+                    cacheControl: '3600',
+                    upsert: false
+                });
+
+            if (uploadError) {
+                console.error("Supabase upload error:", uploadError);
+                throw new Error(`Image upload failed: ${uploadError.message}`);
+            }
+
             submitBtn.textContent = 'Saving Event...';
-            const imageUrl = await getDownloadURL(storageRef);
+            
+            const { data: publicUrlData } = supabase.storage
+                .from('event_images')
+                .getPublicUrl(uniqueFilename);
+
+            const imageUrl = publicUrlData.publicUrl;
 
             // 3. Prepare Event Data for Admin direct insertion
             const eventData = {

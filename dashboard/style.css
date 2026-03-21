@@ -428,17 +428,33 @@ body:not(.dark-mode) .theme-toggle .sun {
   }
 }
 
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .event-card {
   background: var(--bg-white);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
 }
 
 .event-card:hover {
   transform: translateY(-8px);
   box-shadow: var(--shadow-xl);
+}
+
+.event-card:hover .event-image {
+  background-size: 110% !important; /* Slight zoom effect on hover */
 }
 
 .event-image {
@@ -448,6 +464,7 @@ body:not(.dark-mode) .theme-toggle .sun {
   align-items: flex-start;
   justify-content: flex-end;
   padding: 12px;
+  transition: background-size 0.5s ease-out; /* Smooth zoom transition */
 }
 
 .event-badge {

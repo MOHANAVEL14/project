@@ -26,13 +26,20 @@
             background-position: right 1rem center;
             background-size: 0.75rem;
         }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-form {
+            animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
 
     <!-- The main card container -->
     <!-- Replaces .main with responsive Tailwind classes -->
-    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl transition-all duration-300">
+    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl transition-all duration-300 animate-form">
 
         <!-- Hidden checkbox (kept for original structure but not functional in this single-form layout) -->
         <input type="checkbox" id="chk" aria-hidden="true">
@@ -68,6 +75,11 @@
                         <span class="bg-blue-600 text-white text-sm px-3 py-1 rounded ml-2 hover:bg-blue-700 transition">Browse</span>
                     </label>
                     <input type="file" id="eventImage" accept="image/*" class="hidden">
+                </div>
+
+                <!-- Image Preview (Hidden by default) -->
+                <div id="imagePreviewContainer" class="hidden w-full h-48 rounded-lg overflow-hidden shadow-sm border-2 border-gray-200">
+                    <img id="imagePreview" src="" alt="Cover Preview" class="w-full h-full object-cover">
                 </div>
 
                 <input type="date" name="event-date" class="filter-date w-full px-4 py-3 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition duration-150 shadow-sm" required="">

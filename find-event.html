@@ -64,6 +64,41 @@
             color: #666;
             grid-column: 1 / -1;
         }
+
+        /* Mobile View Navbar Tweaks */
+        .login-btn {
+            background-color: var(--primary-color);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .login-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                position: relative;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+            .nav-brand {
+                margin-bottom: 10px;
+            }
+            .nav-menu {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 20px;
+            }
+            /* Move Login to top right corner */
+            .nav-menu li:last-child {
+                position: absolute;
+                top: 5px;
+                right: 0;
+            }
+        }
     </style>
 </head>
 
@@ -78,7 +113,7 @@
             <ul class="nav-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="find-event.html" style="color: var(--primary-color);">Browse Events</a></li>
-                <li><a href="login/login.html">Login</a></li>
+                <li><a href="login/login.html" class="login-btn">Login</a></li>
             </ul>
         </div>
     </nav>

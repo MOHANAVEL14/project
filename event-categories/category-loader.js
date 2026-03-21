@@ -80,8 +80,8 @@ async function loadCategoryEvents() {
                 continue; // Skip if it doesn't match the page's category
             }
             
-            let imageUrl = null;
-            if (event.imagePath) { 
+            let imageUrl = event.imageUrl || null;
+            if (event.imagePath && !imageUrl) { 
                 try {
                     const imageRef = ref(storage, event.imagePath);
                     imageUrl = await getDownloadURL(imageRef);

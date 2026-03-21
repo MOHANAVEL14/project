@@ -4,43 +4,55 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebas
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import { 
     getFirestore,
-    doc,        
-    setDoc,
-    collection
+    collection,
+    addDoc                          // ✅ FIXED: use addDoc instead of setDoc + doc()
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js"; 
-import {
-    getStorage,
-    ref,
-    uploadBytes,
-    getDownloadURL
-} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-storage.js";
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-// 🛑 IMPORTANT: Replace with your actual Firebase configuration
+// Firebase configuration
 const firebaseConfig = {
     apiKey: "AIzaSyBloB9afFkfiMnxjQFH5N0WCehAsqWJ0oc",
-  authDomain: "event-hub-439ab.firebaseapp.com",
-  projectId: "event-hub-439ab",
-  storageBucket: "event-hub-439ab.firebasestorage.app",
-  messagingSenderId: "1099014263723",
-  appId: "1:1099014263723:web:034962c3e732fe48c038ee",
-  measurementId: "G-5829WVGYZB"
+    authDomain: "event-hub-439ab.firebaseapp.com",
+    projectId: "event-hub-439ab",
+    storageBucket: "event-hub-439ab.firebasestorage.app",
+    messagingSenderId: "1099014263723",
+    appId: "1:1099014263723:web:034962c3e732fe48c038ee",
+    measurementId: "G-5829WVGYZB"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app); // Note: We don't sign in here, but we need auth initialized
+const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
+// Initialize Supabase (Find these in your Supabase Dashboard -> Project Settings -> API)
+const supabaseUrl = 'https://oppkngrvmuhbahqkfdkv.supabase.co'; 
+const supabaseKey = 'sb_publishable_jvaBdnp1l4kiKFZ8ZItzhw_Zj-MuJKe';
+const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Update file input text when a file is selected
 const eventImageInput = document.getElementById('eventImage');
 const eventImageFileName = document.getElementById('eventImageFileName');
+const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+const imagePreview = document.getElementById('imagePreview');
+
 if (eventImageInput && eventImageFileName) {
     eventImageInput.addEventListener('change', (e) => {
         if (e.target.files.length > 0) {
-            eventImageFileName.textContent = e.target.files[0].name;
+            const file = e.target.files[0];
+            eventImageFileName.textContent = file.name;
+            
+            // Show Image Preview
+            if (imagePreviewContainer && imagePreview) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreviewContainer.classList.remove('hidden');
+            }
         } else {
             eventImageFileName.textContent = 'Select Event Cover Image...';
+            // Hide Image Preview
+            if (imagePreviewContainer) {
+                imagePreviewContainer.classList.add('hidden');
+                imagePreview.src = '';
+            }
         }
     });
 }
@@ -49,7 +61,6 @@ if (eventImageInput && eventImageFileName) {
 const eventDateInput = document.querySelector('[name="event-date"]');
 if (eventDateInput) {
     const today = new Date();
-    // Format to YYYY-MM-DD
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
@@ -64,12 +75,12 @@ if (submitEventBtn) {
         e.preventDefault();
 
         // 1. Get input values from the form
-        const eventName = document.getElementById('sname').value;
+        const eventName = document.getElementById('sname').value.trim();
         const eventType = document.getElementById('eventTypeSelect').value;
-        const eventLocation = document.getElementById('s-location').value;
-        const organizerPhone = document.getElementById('s-phone').value;
-        const eventDate = document.querySelector('[name="event-date"]').value; // Select by name as the class is generic
-        const organizerEmail = document.getElementById('semail').value;
+        const eventLocation = document.getElementById('s-location').value.trim();
+        const organizerPhone = document.getElementById('s-phone').value.trim();
+        const eventDate = document.querySelector('[name="event-date"]').value;
+        const organizerEmail = document.getElementById('semail').value.trim();
         const imageFile = eventImageInput ? eventImageInput.files[0] : null;
 
         // Simple Validation Check
@@ -84,19 +95,36 @@ if (submitEventBtn) {
         submitEventBtn.disabled = true;
 
         try {
-            // 2. Upload Image to Storage
+            // 2. Upload Image to Supabase Storage
             const uniqueFilename = `${Date.now()}_${imageFile.name}`;
-            const storageRef = ref(storage, 'event_images/' + uniqueFilename);
-            
-            // Add a timeout to prevent the upload from hanging indefinitely
-            const uploadPromise = uploadBytes(storageRef, imageFile);
-            const timeoutPromise = new Promise((_, reject) => {
-                setTimeout(() => reject(new Error("Image upload timed out. Please check your network connection or try a smaller image.")), 15000);
-            });
-            await Promise.race([uploadPromise, timeoutPromise]);
-            
+
+            submitEventBtn.textContent = 'Uploading Image to Supabase...';
+
+            if (supabaseUrl === 'YOUR_SUPABASE_URL') {
+                alert("Please add your Supabase URL and Anon Key in main.js!");
+                throw new Error("Missing Supabase configuration");
+            }
+
+            const { data, error: uploadError } = await supabase.storage
+                .from('event_images') // IMPORTANT: Create a bucket named 'event_images' in Supabase and make it PUBLIC!
+                .upload(uniqueFilename, imageFile, {
+                    cacheControl: '3600',
+                    upsert: false
+                });
+
+            if (uploadError) {
+                console.error("Supabase upload error:", uploadError);
+                throw new Error(`Image upload failed: ${uploadError.message}`);
+            }
+
             submitEventBtn.textContent = 'Saving Event...';
-            const imageUrl = await getDownloadURL(storageRef);
+            
+            // Get public URL of the uploaded image
+            const { data: publicUrlData } = supabase.storage
+                .from('event_images')
+                .getPublicUrl(uniqueFilename);
+
+            const imageUrl = publicUrlData.publicUrl;
 
             // 3. Prepare Event Data for Firestore
             const eventData = {
@@ -106,28 +134,27 @@ if (submitEventBtn) {
                 organizerPhone: organizerPhone,
                 eventDate: eventDate,
                 organizerEmail: organizerEmail,
-                imageUrl: imageUrl, // Save image URL
-                status: 'pending', // Key field for Admin to filter
+                imageUrl: imageUrl,
+                status: 'pending',
                 submittedAt: new Date(),
-                // You might want to include the current user's UID if they are logged in
+                // Uncomment below if user login is implemented:
                 // submittedBy: auth.currentUser ? auth.currentUser.uid : 'anonymous'
             };
 
-            // 4. Save Event Request to a Firestore Collection
-            // Creates a unique document ID using collection(db, 'collectionName')
+            // 4. ✅ FIXED: Save to Firestore using addDoc (auto-generates unique document ID)
             const eventsCollection = collection(db, 'event_requests');
-            // The doc() function without a second argument auto-generates a unique ID
-            await setDoc(doc(eventsCollection), eventData); 
-            
+            await addDoc(eventsCollection, eventData);
+
             alert("Event request submitted successfully! Awaiting Admin approval.");
             console.log("Event data stored successfully in Firestore.");
-            
+
             // Clear the form
-            e.target.closest('form').reset();
+            const form = submitEventBtn.closest('form');
+            if (form) form.reset();
             if (eventImageFileName) eventImageFileName.textContent = 'Select Event Cover Image...';
-            
-            // Optionally, redirect the user back to the main user page:
-             window.location.href = "../dashboard/index.html"; 
+
+            // Redirect to dashboard
+            window.location.href = "../dashboard/index.html";
 
         } catch (error) {
             console.error("Error during event submission:", error);

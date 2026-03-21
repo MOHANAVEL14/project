@@ -6,6 +6,7 @@ import {
     where,
     getDocs
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js"; 
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 // Firebase configuration
 const firebaseConfig = {
@@ -21,6 +22,12 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
+
+let isUserLoggedIn = false;
+onAuthStateChanged(auth, (user) => {
+    isUserLoggedIn = !!user;
+});
 
 const eventsContainer = document.getElementById('eventsContainer');
 const searchForm = document.getElementById('eventSearchForm');
@@ -57,12 +64,15 @@ function renderEvents(eventsToRender) {
         const eventCard = document.createElement('div');
         eventCard.className = 'event-card';
         
-        // Use a generic gradient and badge if none are provided dynamically
-        const imageColor = event.imageColor || "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)";
+        // Handle existing Supabase imageUrl
+        const imageStyle = event.imageUrl 
+            ? `background-image: url('${event.imageUrl}'); background-size: cover; background-position: center; transition: background-size 0.5s ease;`
+            : `background: ${event.imageColor || "linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)"};`;
+            
         const badgeText = event.badge || event.eventType || "Event";
         
         eventCard.innerHTML = `
-            <div class="event-image" style="background: ${imageColor};">
+            <div class="event-image" style="${imageStyle}">
                 <span class="event-badge">${badgeText}</span>
             </div>
             <div class="event-content">
@@ -70,7 +80,7 @@ function renderEvents(eventsToRender) {
                 <p class="event-date">📅 ${event.eventDate || event.date}</p>
                 <p class="event-location">📍 ${event.eventLocation || event.location}</p>
                 <p class="event-description" style="font-size: 0.9em; color: #666; margin-bottom: 10px;">${event.description || 'Join us for this amazing event!'}</p>
-                <button class="btn btn-small btn-primary" onclick="window.location.href='event-details.html?id=${event.id}'">View Details</button>
+                <button class="btn btn-small btn-primary view-details-btn" data-id="${event.id}">View Details</button>
             </div>
         `;
         
@@ -182,3 +192,17 @@ searchInput.addEventListener('input', filterEvents);
 locationInput.addEventListener('input', filterEvents);
 categorySelect.addEventListener('change', filterEvents);
 dateInput.addEventListener('change', filterEvents);
+
+// Require Auth to view details
+eventsContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('view-details-btn')) {
+        const eventId = e.target.getAttribute('data-id');
+        
+        if (isUserLoggedIn) {
+            window.location.href = `event-details.html?id=${eventId}`;
+        } else {
+            alert("You must be logged in to view event details!");
+            window.location.href = `login/login.html?redirect=../event-details.html?id=${eventId}`;
+        }
+    }
+});

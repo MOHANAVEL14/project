@@ -52,7 +52,7 @@ function renderEventsToContainer(eventsList, container) {
         return;
     }
 
-    eventsList.forEach((event) => {
+    eventsList.forEach((event, index) => {
         // Date formatting based on eventDate strings safely
         const dateString = event.eventDate ? (event.eventDate.includes('T') ? event.eventDate : event.eventDate + 'T00:00:00') : new Date();
         const date = new Date(dateString);
@@ -61,11 +61,13 @@ function renderEventsToContainer(eventsList, container) {
         const randomGradient = GRADIENT_COLORS[Math.floor(Math.random() * GRADIENT_COLORS.length)];
 
         const imageStyle = event.imageUrl 
-            ? `background-image: url('${event.imageUrl}'); background-size: cover; background-position: center;`
+            ? `background-image: url('${event.imageUrl}'); background-size: cover; background-position: center; transition: background-size 0.5s ease;`
             : `background: ${randomGradient};`;
 
+        const staggerDelay = index * 0.1;
+
         const eventCardHTML = `
-            <div class="event-card" data-id="${event.id}">
+            <div class="event-card" data-id="${event.id}" style="animation-delay: ${staggerDelay}s">
                 <div class="event-image" style="${imageStyle}">
                     <span class="event-badge">${event.eventType || 'Event'}</span> 
                 </div>
@@ -116,9 +118,9 @@ async function loadApprovedEvents() {
 
         const eventPromises = querySnapshot.docs.map(async (docSnap) => {
             const event = docSnap.data();
-            let imageUrl = null;
+            let imageUrl = event.imageUrl || null;
             
-            if (event.imagePath) { 
+            if (event.imagePath && !imageUrl) { 
                 try {
                     const imageRef = ref(storage, event.imagePath);
                     imageUrl = await getDownloadURL(imageRef);
