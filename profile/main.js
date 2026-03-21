@@ -98,17 +98,24 @@ function initAuth() {
     });
 
     // Logout
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            signOut(auth).then(() => {
-                window.location.href = "../login/login.html";
-            }).catch(error => {
-                console.error("Logout Error:", error);
+    const logoutBtns = [
+        document.getElementById('logoutBtn'),
+        document.getElementById('headerLogoutBtn'),
+        document.getElementById('settingsLogoutBtn')
+    ];
+
+    logoutBtns.forEach(btn => {
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                signOut(auth).then(() => {
+                    window.location.href = "../login/login.html";
+                }).catch(error => {
+                    console.error("Logout Error:", error);
+                });
             });
-        });
-    }
+        }
+    });
 }
 
 // Settings Form Handlers

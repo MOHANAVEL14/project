@@ -30,6 +30,15 @@ const categorySelect = document.getElementById('categorySelect');
 const dateInput = document.getElementById('dateInput');
 const resultCount = document.getElementById('resultCount');
 
+// Set minimum date for search date input
+if (dateInput) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+}
+
 let events = []; // Array to hold dynamic events
 
 // Function to render events
@@ -61,7 +70,7 @@ function renderEvents(eventsToRender) {
                 <p class="event-date">📅 ${event.eventDate || event.date}</p>
                 <p class="event-location">📍 ${event.eventLocation || event.location}</p>
                 <p class="event-description" style="font-size: 0.9em; color: #666; margin-bottom: 10px;">${event.description || 'Join us for this amazing event!'}</p>
-                <button class="btn btn-small btn-primary" onclick="alert('Booking feature coming soon for: ${event.eventName || event.title}')">View Details</button>
+                <button class="btn btn-small btn-primary" onclick="window.location.href='event-details.html?id=${event.id}'">View Details</button>
             </div>
         `;
         
@@ -77,8 +86,26 @@ async function loadEvents() {
         const querySnapshot = await getDocs(q);
         
         events = [];
+        
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
         querySnapshot.forEach((doc) => {
-            events.push({ id: doc.id, ...doc.data() });
+            const eventData = doc.data();
+            
+            // Filter out past events
+            let isUpcoming = true;
+            if (eventData.eventDate) {
+                const evDateRaw = eventData.eventDate.includes('T') ? eventData.eventDate.split('T')[0] : eventData.eventDate;
+                const eventDateObj = new Date(evDateRaw + 'T00:00:00');
+                if (eventDateObj < today) {
+                    isUpcoming = false;
+                }
+            }
+
+            if (isUpcoming) {
+                events.push({ id: doc.id, ...eventData });
+            }
         });
         
         // 1. Check for URL parameters
@@ -137,6 +164,13 @@ function filterEvents(e) {
         }
 
         return matchesName && matchesLocation && matchesCategory && matchesDate;
+    });
+
+    // Sort events chronologically by date
+    filteredEvents.sort((a, b) => {
+        const dateA = new Date(a.eventDate || a.date || '9999-12-31');
+        const dateB = new Date(b.eventDate || b.date || '9999-12-31');
+        return dateA - dateB;
     });
 
     renderEvents(filteredEvents);

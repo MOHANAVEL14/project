@@ -129,38 +129,95 @@ async function loadApprovedEvents() {
             return { id: docSnap.id, ...event, imageUrl };
         });
 
-        allEventsCache = await Promise.all(eventPromises);
+        const allFetchedEvents = await Promise.all(eventPromises);
+        
+        // Filter out past events
+        const today = new Date();
+        today.setHours(0, 0, 0, 0); // Reset time to start of day for comparison
+        
+        allEventsCache = allFetchedEvents.filter(event => {
+            if (!event.eventDate) return true; // keep if no date
+            const evDateRaw = event.eventDate.includes('T') ? event.eventDate.split('T')[0] : event.eventDate;
+            const eventDateObj = new Date(evDateRaw + 'T00:00:00');
+            return eventDateObj >= today;
+        });
         
         renderEventsToContainer(allEventsCache, eventsGrid);
+        
+        // Setup Date Filters after events are loaded
+        setupDateFilters();
 
     } catch (error) {
         console.error("Error loading approved events:", error);
         eventsGrid.innerHTML = `<p style="text-align: center; padding: 20px; color: red;">Error loading events. Please check your Firebase connection.</p>`;
     }
 }
-// ----------------- VIEW DETAILS POPUP -----------------
+// ----------------- DATE FILTER FUNCTIONALITY -----------------
+
+function setupDateFilters() {
+    const filterBtns = document.querySelectorAll('.date-filter-btn');
+    const eventsGrid = document.getElementById('dynamicEventsGrid');
+    if (!filterBtns.length || !eventsGrid) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Update active state
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.classList.remove('btn-primary');
+                b.classList.add('btn-white');
+            });
+            const clickedBtn = e.target;
+            clickedBtn.classList.add('active');
+            clickedBtn.classList.remove('btn-white');
+            clickedBtn.classList.add('btn-primary');
+
+            const filterType = clickedBtn.getAttribute('data-filter');
+            filterEventsByDateRange(filterType, eventsGrid);
+        });
+    });
+}
+
+function filterEventsByDateRange(filterType, container) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const filteredEvents = allEventsCache.filter(event => {
+        if (!event.eventDate) return true; // Keep events without dates or handle as needed
+        
+        const evDateRaw = event.eventDate.includes('T') ? event.eventDate.split('T')[0] : event.eventDate;
+        const eventDateObj = new Date(evDateRaw + 'T00:00:00');
+        eventDateObj.setHours(0, 0, 0, 0);
+
+        if (filterType === 'all') {
+            return true;
+        } else if (filterType === 'today') {
+            return eventDateObj.getTime() === today.getTime();
+        } else if (filterType === 'week') {
+            // Check if within the next 7 days
+            const nextWeek = new Date(today);
+            nextWeek.setDate(today.getDate() + 7);
+            return eventDateObj >= today && eventDateObj <= nextWeek;
+        } else if (filterType === 'month') {
+            // Check if in the current month and year
+            return eventDateObj.getMonth() === today.getMonth() && 
+                   eventDateObj.getFullYear() === today.getFullYear() &&
+                   eventDateObj >= today; // Still ensure it's not past
+        }
+        return true;
+    });
+
+    renderEventsToContainer(filteredEvents, container);
+}
+
+// ----------------- VIEW DETAILS FUNCTIONALITY -----------------
 
 function attachViewDetailsListener(events) {
     document.querySelectorAll('.view-details-btn').forEach(button => {
         button.addEventListener('click', (e) => {
             const eventId = e.target.getAttribute('data-id');
-            const eventDetails = events.find(ev => ev.id === eventId);
-            
-            if (eventDetails) {
-                // Display all available data in a simple alert for demonstration
-                let message = `
-                    Event: ${eventDetails.eventName}
-                    Type: ${eventDetails.eventType}
-                    Date: ${eventDetails.eventDate}
-                    Location: ${eventDetails.eventLocation}
-                    
-                    --- Contact ---
-                    Organizer: ${eventDetails.organizerName || 'N/A'}
-                    Email: ${eventDetails.organizerEmail || 'N/A'}
-                    Phone: ${eventDetails.organizerPhone || 'N/A'}
-                `;
-                alert(message);
-            }
+            // Navigate to the dynamic Event Details page, passing the ID in the URL
+            window.location.href = `../event-details.html?id=${eventId}`;
         });
     });
 }
@@ -168,6 +225,16 @@ function attachViewDetailsListener(events) {
 // ----------------- SEARCH FUNCTIONALITY -----------------
 const searchForm = document.getElementById("eventSearchForm");
 if (searchForm) {
+    // Set minimum date for search date input
+    const searchDateInput = document.getElementById("searchDate");
+    if (searchDateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        searchDateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+
     searchForm.addEventListener("submit", function(e) {
         e.preventDefault();
         

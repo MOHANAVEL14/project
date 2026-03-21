@@ -25,7 +25,7 @@ const firebaseConfig = {
     apiKey: "YOUR_API_KEY", // <--- REPLACE THIS
     authDomain: "YOUR_AUTH_DOMAIN", // <--- REPLACE THIS
     projectId: "event-hub-439ab",
-    storageBucket: "event-hub-439ab.appspot.com", // Ensure this is correct for storage
+    storageBucket: "event-hub-439ab.firebasestorage.app", // Ensure this is correct for storage
     messagingSenderId: "1099014263723",
     appId: "1:1099014263723:web:034962c3e732fe48c038ee",
     measurementId: "G-5829WVGYZB"
@@ -88,6 +88,13 @@ async function loadApprovedEvents() {
 
         const eventsWithImages = await Promise.all(eventPromises);
 
+        // Sort events chronologically by date
+        eventsWithImages.sort((a, b) => {
+            const dateA = new Date(a.eventDate || '9999-12-31');
+            const dateB = new Date(b.eventDate || '9999-12-31');
+            return dateA - dateB;
+        });
+
         // RENDER THE HTML
         eventsWithImages.forEach((event) => {
             // Handle date formatting
@@ -137,30 +144,14 @@ async function loadApprovedEvents() {
     }
 }
 
-// ----------------- VIEW DETAILS POPUP (Using simple alert) -----------------
+// ----------------- VIEW DETAILS FUNCTIONALITY -----------------
 
 function attachViewDetailsListener(events) {
     document.querySelectorAll('.view-details-btn').forEach(button => {
         button.addEventListener('click', (e) => {
             const eventId = e.target.getAttribute('data-id');
-            const eventDetails = events.find(ev => ev.id === eventId);
-            
-            if (eventDetails) {
-                // You should use a modal/popup HTML element here for production!
-                let message = `
-                    Event Details:
-                    -----------------------------
-                    Name: ${eventDetails.eventName}
-                    Type: ${eventDetails.eventType}
-                    Date: ${eventDetails.eventDate}
-                    Location: ${eventDetails.eventLocation}
-                    
-                    --- Contact Info ---
-                    Email: ${eventDetails.organizerEmail || 'N/A'}
-                    Phone: ${eventDetails.organizerPhone || 'N/A'}
-                `;
-                alert(message);
-            }
+            // Navigate to the dynamic Event Details page, passing the ID in the URL
+            window.location.href = `../event-details.html?id=${eventId}`;
         });
     });
 }

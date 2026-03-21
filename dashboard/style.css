@@ -691,27 +691,49 @@ body:not(.dark-mode) .theme-toggle .sun {
   line-height: 1.6;
 }
 
-/* Gallery */
+/* Gallery Marquee */
 .gallery-section {
   background: var(--bg-white);
+  overflow: hidden; /* Prevent horizontal scrollbar on body */
+}
+
+.gallery-marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: flex;
   gap: 16px;
+  width: max-content; /* Critical: allow it to expand beyond 100vw to fit content */
+  animation: scroll-gallery 20s linear infinite;
+}
+
+.gallery-marquee:hover .gallery-grid {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-gallery {
+  0% { transform: translateX(0); }
+  /* Since we duplicated the items EXACTLY, translating by precisely -50% of the max-content width 
+     perfectly replaces the original items with the duplicate ones! */
+  100% { transform: translateX(-50%); }
 }
 
 .gallery-item {
   height: 200px;
+  width: 250px; /* Fixed width needed when migrating from grid to flex */
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all 0.3s ease;
+  flex-shrink: 0; /* Prevent squishing */
 }
 
 .gallery-item:hover {
   transform: scale(1.05);
   box-shadow: var(--shadow-xl);
+  z-index: 2; /* Pop over adjacent items when scaled */
 }
 
 /* Testimonials */

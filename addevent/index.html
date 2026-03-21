@@ -60,6 +60,16 @@
                 <!-- Textarea Group (Increased rows for location details as per image) -->
                 <textarea name="location" placeholder="Location Details" id="s-location" rows="3" required=""
                           class="w-full px-4 py-3 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition duration-150 shadow-sm resize-none"></textarea>
+                
+                <!-- Image Upload Group -->
+                <div class="relative bg-gray-100 border-2 border-gray-200 rounded-lg px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 transition duration-150 flex items-center">
+                    <label for="eventImage" class="text-gray-500 w-full flex justify-between items-center cursor-pointer">
+                        <span id="eventImageFileName" class="truncate">Select Event Cover Image...</span>
+                        <span class="bg-blue-600 text-white text-sm px-3 py-1 rounded ml-2 hover:bg-blue-700 transition">Browse</span>
+                    </label>
+                    <input type="file" id="eventImage" accept="image/*" class="hidden">
+                </div>
+
                 <input type="date" name="event-date" class="filter-date w-full px-4 py-3 bg-gray-100 border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:outline-none transition duration-150 shadow-sm" required="">
                 <!-- Input Group -->
                 <input type="tel" name="organizer" placeholder="Organizer Phone Number" id="s-phone" required=""

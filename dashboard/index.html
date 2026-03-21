@@ -109,14 +109,14 @@
   <!-- Upcoming Events -->
   <section class="section upcoming-events" id="events">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
         <h2>🗓 Upcoming Events</h2>
-        <!-- Sorting logic connects here in main.js if needed -->
-        <div class="sort-controls" style="display: none;">
-          <button class="sort-btn active" data-filter="all">All</button>
-          <button class="sort-btn" data-filter="week">This Week</button>
-          <button class="sort-btn" data-filter="free">Free</button>
-          <button class="sort-btn" data-filter="popular">Popular</button>
+        <!-- Sorting logic connects here in main.js -->
+        <div class="sort-controls" style="display: flex; gap: 10px;">
+          <button class="date-filter-btn btn btn-small active" data-filter="all">All</button>
+          <button class="date-filter-btn btn btn-small btn-white" data-filter="today">Today</button>
+          <button class="date-filter-btn btn btn-small btn-white" data-filter="week">This Week</button>
+          <button class="date-filter-btn btn btn-small btn-white" data-filter="month">This Month</button>
         </div>
       </div>
       <div class="events-grid" id="dynamicEventsGrid">
@@ -266,22 +266,42 @@
     <div class="container">
       <h2>📸 Event Highlights</h2>
       <p class="section-subtitle">See what's happening around you!</p>
-      <div class="gallery-grid">
-        <div class="gallery-item" style="
-            background-image: url('../images/sportse2.jpg'); 
-            background-size: cover; 
-            background-position: center; "></div>
-        <div class="gallery-item" style="
-            background-image: url('../images/music1.png'); 
-            background-size: cover; 
-            background-position: center; "></div>
-        <div class="gallery-item" style="
-            background-image: url('../images/workshope2.jpg'); 
-            background-size: cover; 
-            background-position: center; "></div>
-        <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
-        <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
-        <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+      <div class="gallery-marquee">
+        <div class="gallery-grid">
+          <!-- First set of items -->
+          <div class="gallery-item" style="
+              background-image: url('../images/sportse2.jpg'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="
+              background-image: url('../images/music1.png'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="
+              background-image: url('../images/workshope2.jpg'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+          
+          <!-- Duplicated set for infinite scroll -->
+          <div class="gallery-item" style="
+              background-image: url('../images/sportse2.jpg'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="
+              background-image: url('../images/music1.png'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="
+              background-image: url('../images/workshope2.jpg'); 
+              background-size: cover; 
+              background-position: center; "></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+          <div class="gallery-item" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -442,28 +462,6 @@
     </div> -->
 
   <script src="main.js" defer type="module"></script>
-  <script>
-    // 🎯 Filter Logic (All / This Week / Free / Popular)
-    const sortButtons = document.querySelectorAll(".sort-btn");
-    const eventCards = document.querySelectorAll(".event-card");
-
-    sortButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        sortButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
-
-        const filter = button.getAttribute("data-filter");
-
-        eventCards.forEach(card => {
-          if (filter === "all" || card.dataset.category === filter) {
-            card.style.display = "block";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      });
-    });
-  </script>
 </body>
 
 </html>

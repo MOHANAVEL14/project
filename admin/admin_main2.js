@@ -22,7 +22,7 @@ const firebaseConfig = {
     apiKey: "AIzaSyBloB9afFkfiMnxjQFH5N0WCehAsqWJ0oc",
     authDomain: "event-hub-439ab.firebaseapp.com",
     projectId: "event-hub-439ab",
-    storageBucket: "event-hub-439ab.appspot.com", // ✅ Fixed
+    storageBucket: "event-hub-439ab.firebasestorage.app", 
     messagingSenderId: "1099014263723",
     appId: "1:1099014263723:web:034962c3e732fe48c038ee",
     measurementId: "G-5829WVGYZB"

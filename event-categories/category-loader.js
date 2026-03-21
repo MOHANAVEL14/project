@@ -59,9 +59,21 @@ async function loadCategoryEvents() {
         }
 
         const events = [];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
         for (const docSnap of querySnapshot.docs) {
             const event = docSnap.data();
             
+            // Filter out past events
+            if (event.eventDate) {
+                const evDateRaw = event.eventDate.includes('T') ? event.eventDate.split('T')[0] : event.eventDate;
+                const eventDateObj = new Date(evDateRaw + 'T00:00:00');
+                if (eventDateObj < today) {
+                    continue; // Skip past events
+                }
+            }
+
             // Filter locally by category
             const evCategory = (event.eventType || event.category || "").toLowerCase();
             if (category !== 'all' && evCategory !== category.toLowerCase()) {

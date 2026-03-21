@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Eventz Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { font-family: 'Jost', sans-serif; background: #f8fdfd; }
+        .hero-banner {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        }
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple Nav -->
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="dashboard/index.html" class="text-2xl font-bold text-blue-700 flex items-center gap-2">
+                <span>🎉</span> Eventz Hub
+            </a>
+            <button onclick="history.back()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg font-medium transition cursor-pointer">
+                <i class="fas fa-arrow-left mr-2"></i> Back
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content wrapper -->
+    <main id="eventDetailsContainer">
+        <!-- Loading State -->
+        <div id="loadingState" class="flex flex-col items-center justify-center py-32">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-700 mb-4"></div>
+            <p class="text-gray-500 text-lg">Loading event details...</p>
+        </div>
+
+        <!-- Rendered Content (Hidden Initially) -->
+        <div id="eventContent" class="hidden">
+            <!-- Hero Section -->
+            <div id="eventHero" class="hero-banner" style="background-image: url('images/placeholder.jpg');">
+                <div class="hero-content max-w-6xl mx-auto p-8">
+                    <span id="eventBadge" class="inline-block bg-blue-600 text-white text-sm font-bold px-3 py-1 rounded-full mb-4 shadow px-4 py-1">Type</span>
+                    <h1 id="eventTitle" class="text-4xl md:text-5xl font-bold text-white mb-2 tracking-tight">Loading Title...</h1>
+                    <p class="text-blue-200 text-lg flex items-center gap-2">
+                        <i class="fas fa-calendar-alt"></i> <span id="eventHeroDate">...</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Main Info (Left Column) -->
+                <div class="md:col-span-2 space-y-8">
+                    <!-- About Event -->
+                    <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4 border-b pb-2">About This Event</h2>
+                        <!-- We use description or fallback text because description wasn't originally guaranteed in all forms -->
+                        <p id="eventDescription" class="text-gray-600 leading-relaxed text-lg">
+                            Get ready for an amazing experience! Please contact the organizer for full details about the schedule and specific activities planned for this event. We look forward to seeing you there!
+                        </p>
+                    </section>
+                </div>
+
+                <!-- Sidebar Box (Right Column) -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-blue-600 relative overflow-hidden">
+                        
+                        <h3 class="text-xl font-bold text-gray-900 mb-6">Event Details</h3>
+
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fas fa-map-marker-alt fa-fw"></i></div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 text-sm">Location</p>
+                                    <p id="eventLocationDisplay">...</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fas fa-calendar-day fa-fw"></i></div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 text-sm">Date & Time</p>
+                                    <p id="eventDateDisplay">...</p>
+                                </div>
+                            </li>
+                            <hr class="border-gray-200">
+                            <li class="flex items-start gap-4">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fas fa-envelope fa-fw"></i></div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 text-sm">Organizer Email</p>
+                                    <a id="eventEmailDisplay" href="#" class="text-blue-600 hover:underline break-all">...</a>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="bg-blue-100 text-blue-600 p-2 rounded-lg mt-1"><i class="fas fa-phone fa-fw"></i></div>
+                                <div>
+                                    <p class="font-semibold text-gray-900 text-sm">Organizer Phone</p>
+                                    <a id="eventPhoneDisplay" href="#" class="text-blue-600 hover:underline">...</a>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <button id="bookNowBtn" class="w-full mt-8 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow transition duration-200 transform hover:scale-[1.02]">
+                            Register / Book Ticket
+                        </button>
+                        <p class="text-center text-xs text-gray-400 mt-3"><i class="fas fa-shield-alt mr-1"></i> Secure booking via Eventz Hub</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Error State (Hidden Initially) -->
+        <div id="errorState" class="hidden flex flex-col items-center justify-center py-32 text-center">
+            <div class="text-6xl mb-4">😢</div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Event Not Found</h2>
+            <p class="text-gray-500 mb-6 max-w-md">We couldn't find the event you're looking for. It may have been removed or the link is invalid.</p>
+            <a href="dashboard/index.html" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow transition">Return Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t py-8 mt-12 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Eventz Hub. All rights reserved.</p>
+    </footer>
+
+    <script src="event-details.js" type="module"></script>
+</body>
+</html>
