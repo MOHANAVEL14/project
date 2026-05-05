@@ -1,4 +1,7 @@
 /* ==== 1. Global/Reset Styles ==== */
+html {
+    scroll-behavior: smooth;
+}
 :root {
     --primary-color: #007bff; /* Blue */
     --accent-color: #ffc107; /* Yellow/Gold */
@@ -40,8 +43,10 @@ a:hover {
     justify-content: space-between;
     align-items: center;
     padding: 20px 5%;
-    background-color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
     position: sticky; /* Keep it visible when scrolling */
     top: 0;
     z-index: 1000;
@@ -68,12 +73,22 @@ a:hover {
 
 /* ==== 3. Hero Section ==== */
 .hero-section {
-    background-color: var(--bg-light);
+    background: linear-gradient(-45deg, #f8f9fa, #e0e7ff, #f8f9fa, #e0e7ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
     display: flex;
     align-items: center;
     justify-content: space-around;
     padding: 80px 5%;
     min-height: 50vh; /* Minimum height for visual impact */
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .hero-text {
@@ -84,28 +99,45 @@ a:hover {
     font-size: 3em;
     margin-bottom: 15px;
     color: #2c3e50;
+    animation: fadeInUp 0.8s ease backwards;
 }
 
 .hero-text p {
     font-size: 1.2em;
     margin-bottom: 30px;
     color: #7f8c8d;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
 }
 
 .cta-button {
     display: inline-block;
     padding: 12px 30px;
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
     color: white;
-    border-radius: 5px;
+    border-radius: 30px;
     font-weight: bold;
     text-transform: uppercase;
-    transition: background-color 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    animation: fadeInUp 0.8s ease 0.4s backwards;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
 }
 
 .cta-button:hover {
-    background-color: #0056b3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.5);
+    color: white;
     text-decoration: none;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* --- Animated Image (Icon) Placeholder --- */
@@ -157,16 +189,22 @@ a:hover {
 
 .feature-card {
     flex: 1; /* Makes all cards take equal space */
-    padding: 30px;
-    border-radius: 8px;
-    background-color: white;
-    box-shadow: var(--shadow-light);
-    transition: transform 0.3s, box-shadow 0.3s;
+    padding: 40px 30px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    animation: fadeInUp 0.8s ease backwards;
 }
 
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.3s; }
+.feature-card:nth-child(3) { animation-delay: 0.5s; }
+
 .feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
 .feature-card i {

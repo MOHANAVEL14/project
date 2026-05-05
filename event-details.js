@@ -1,10 +1,11 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 
 // Firebase Config
 const firebaseConfig = {
     apiKey: "AIzaSyBloB9afFkfiMnxjQFH5N0WCehAsqWJ0oc",
-    authDomain: "event-hub-439ab.firebaseapp.com",
+    authDomain: "event-hub-439ab.web.app",
     projectId: "event-hub-439ab",
     storageBucket: "event-hub-439ab.firebasestorage.app", 
     messagingSenderId: "1099014263723",
@@ -14,6 +15,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
 // DOM Elements
 const loadingState = document.getElementById('loadingState');
@@ -120,9 +122,11 @@ function renderEvent(event) {
         eventDescription.textContent = event.description;
     }
 
-    // Book Now button placeholder
+    // Book Now functionality
     bookNowBtn.addEventListener('click', () => {
-        alert(`Booking flow for "${title}" is not yet connected to a payment gateway!`);
+        const urlParams = new URLSearchParams(window.location.search);
+        const eventId = urlParams.get('id');
+        window.location.href = `book-ticket.html?id=${eventId || ''}`;
     });
 }
 
@@ -133,4 +137,15 @@ function showError() {
 }
 
 // Initial Call
-document.addEventListener('DOMContentLoaded', loadEventDetails);
+document.addEventListener('DOMContentLoaded', () => {
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            loadEventDetails();
+        } else {
+            const urlParams = new URLSearchParams(window.location.search);
+            const eventId = urlParams.get('id');
+            alert("You must be logged in to view event details!");
+            window.location.href = `login/login.html?redirect=../event-details.html?id=${eventId || ''}`;
+        }
+    });
+});

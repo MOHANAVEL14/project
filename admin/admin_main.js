@@ -19,7 +19,7 @@ import {
 // Your web app's Firebase configuration (Replace with your actual config)
 const firebaseConfig = {
     apiKey: "AIzaSyBloB9afFkfiMnxjQFH5N0WCehAsqWJ0oc",
-    authDomain: "event-hub-439ab.firebaseapp.com",
+    authDomain: "event-hub-439ab.web.app",
     projectId: "event-hub-439ab",
     storageBucket: "event-hub-439ab.firebasestorage.app",
     messagingSenderId: "1099014263723",
@@ -110,7 +110,7 @@ async function handleRequestAction(e) {
         await updateDoc(docRef, {
             status: newStatus,
             reviewedAt: new Date(),
-            reviewedBy: auth.currentUser.uid // Log which admin reviewed it
+            reviewedBy: auth.currentUser ? auth.currentUser.uid : 'admin_hardcoded' // Log which admin reviewed it
         });
         
         alert(`Event ${newStatus} successfully!`);

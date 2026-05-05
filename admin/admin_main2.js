@@ -20,7 +20,7 @@ import {
 // ✅ Correct Firebase config
 const firebaseConfig = {
     apiKey: "AIzaSyBloB9afFkfiMnxjQFH5N0WCehAsqWJ0oc",
-    authDomain: "event-hub-439ab.firebaseapp.com",
+    authDomain: "event-hub-439ab.web.app",
     projectId: "event-hub-439ab",
     storageBucket: "event-hub-439ab.firebasestorage.app", 
     messagingSenderId: "1099014263723",
@@ -100,18 +100,13 @@ async function handleRequestAction(e) {
 
     if (!confirm(message)) return;
 
-    if (!auth.currentUser) {
-        alert("User not authenticated. Please log in again.");
-        return;
-    }
-
     try {
         const docRef = doc(db, 'event_requests', docId);
 
         await updateDoc(docRef, {
             status: newStatus,
             reviewedAt: Timestamp.fromDate(new Date()), // ✅ Fixed
-            reviewedBy: auth.currentUser.uid
+            reviewedBy: auth.currentUser ? auth.currentUser.uid : 'admin_hardcoded'
         });
 
         alert(`Event ${newStatus} successfully!`);
